@@ -10,7 +10,7 @@ Different market making strategies can have varied results under different marke
 
 This algorithmic market making study analyses three market making strategies, each more iteratively refined, starting with a basic fixed-spread strategy before implementing an inventory-sensitivity and finally incorporating volatility-awareness. This project develops a Python-based agent simulation of a simplified financial market to investigate how different quoting and inventory-management mechanisms influence market-making performance under stochastic market conditions.
 
-The simulation models price dynamics using Geometric Brownian Motion and stochastic order arrivals using a Poisson-based execution process. The three strategies are run through Monte Carlo simulations and parameter sensitivity experiments under various market conditions to examine the relationship between profitability, inventory exposure and trading risk. 
+The simulation models price dynamics using Geometric Brownian Motion and stochastic order arrivals using a Poisson-based execution process modelled through Bernoulli approximations. The three strategies are run through Monte Carlo simulations and parameter sensitivity experiments under various market conditions to examine the relationship between profitability, inventory exposure and trading risk. 
 
 ### 2. Research Question & Objectives
 
