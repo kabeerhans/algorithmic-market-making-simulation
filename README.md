@@ -37,11 +37,7 @@ Prices change as a consequence of many interacting factors:
 - Market liquidity
 - Unanticipated events
 
-It is impractical to model every individual influence in a simplified market-making simulation. Instead, we represent the aggregate effect of these influences through a stochastic process.
-
-We denote the underlying asset's mid-price at time $t$ by $S_T$.
-
-The mid-price is the reference market price, conventionally defined as the midpoint between the best available bid $B_t$ and ask $A_t$:
+It is impractical to model every individual influence in a simplified market-making simulation. Instead, we represent the aggregate effect of these influences through a stochastic process. We denote the underlying asset's mid-price at time $t$ by $S_T$. The mid-price is the reference market price, conventionally defined as the midpoint between the best available bid $B_t$ and ask $A_t$:
 
 $$
 S_t= \frac{B_t + A_t}{2}
@@ -72,9 +68,7 @@ $$
 \mu =0
 $$
 
-This removes directional price appreciation or depreciation as a systematic source of profitability. It allows us to focus on the market-making strategies themselves and the comparative effects of inventory and volatility. More on this under entry 2 of Decision Rationale Log. 
-
-GBM has several useful properties:
+This removes directional price appreciation or depreciation as a systematic source of profitability. It allows us to focus on the market-making strategies themselves and the comparative effects of inventory and volatility. More on this under entry 2 of Decision Rationale Log. GBM has several useful properties:
 
 - Prices remain strictly positive
 - Price changes are proportional to the current price
@@ -107,11 +101,7 @@ $$
 Z_t\sim\mathcal N(0,1).
 $$
 
-This equation is particularly convenient because we can generate a random normal variable at each time step and calculate the next price directly.
-
-The correction term $-\frac{\sigma^2}{2}$ appears because of the mathematics of stochastic calculus (Itô's lemma). It ensures that the expected price growth rate is $\mu$, rather than being inadvertently increased by the volatility term.
-
-For a more detailed treatment of GBM, see the supplementary mathematical finance reference (Mathematical Finance).
+This equation is particularly convenient because we can generate a random normal variable at each time step and calculate the next price directly. The correction term $-\frac{\sigma^2}{2}$ appears because of the mathematics of stochastic calculus (Itô's lemma). It ensures that the expected price growth rate is $\mu$, rather than being inadvertently increased by the volatility term. For a more detailed treatment of GBM, see the supplementary mathematical finance reference (Mathematical Finance).
 
 #### 3.3 Stochastic Order Arrivals
 A market maker places two quotes:
@@ -119,25 +109,17 @@ A market maker places two quotes:
 - A bid, at which it is willing to buy
 - An ask, at which it is willing to sell
 
-However, simply posting these quotes does not guarantee a transaction.
-
-A transaction occurs only when an external market participant is willing to trade against one of the market maker's quotes.
+However, simply posting these quotes does not guarantee a transaction. A transaction occurs only when an external market participant is willing to trade against one of the market maker's quotes.
 
 For example:
 
 - An external seller accepts the market maker's bid
 - An external buyer accepts the market maker's ask
 
-We therefore need a mathematical model describing when these external orders arrive.
-
-Avellaneda and Stoikov use Poisson processes to model the arrival of market orders.
-
-There are certain limitations associated with this approach that are mentioned under Decision Rationale Log Entry 003.
+We therefore need a mathematical model describing when these external orders arrive. Avellaneda and Stoikov use Poisson processes to model the arrival of market orders. There are certain limitations associated with this approach that are mentioned under Decision Rationale Log Entry 003.
 
 #### 3.4 Poisson Process for Order Arrivals 
-A Poisson process is a stochastic (random) process that models the number of events occurring within a given time interval.
-
-Let $N(t)$ represent the number of events that have occurred by time $t$.
+A Poisson process is a stochastic (random) process that models the number of events occurring within a given time interval. Let $N(t)$ represent the number of events that have occurred by time $t$.
 
 For a homogeneous Poisson process with constant intensity $\lambda$:
 
@@ -175,9 +157,7 @@ A homogeneous Poisson process assumes:
 2. The average arrival rate remains constant over the relevant interval
 3. The probability of multiple arrivals in an infinitesimally short interval is negligible
 
-These assumptions make Poisson processes mathematically convenient. They also simplify the computational model substantially.
-
-For a more detailed treatment of Poisson processes and their assumptions, see the stochastic processes reference (Poisson Processes, MIT). 
+These assumptions make Poisson processes mathematically convenient. They also simplify the computational model substantially. For a more detailed treatment of Poisson processes and their assumptions, see the stochastic processes reference (Poisson Processes, MIT). 
 
 We need two distinct arrival processes.
 
@@ -205,13 +185,7 @@ $$
 b_t=99.90~~~~~~a_t=100.10
 $$
 
-with a mid-price of $S_t = 100$, both quotes are 0.10 away from the mid-price.
-
-However, if the market maker adjusts its quotes because of its inventory, the distances may no longer be equal.
-
-One of the central assumptions in Avellaneda–Stoikov is that the likelihood of an order executing depends on how far the market maker's quote is from the mid-price.
-
-They use an exponential intensity function:
+with a mid-price of $S_t = 100$, both quotes are 0.10 away from the mid-price. However, if the market maker adjusts its quotes because of its inventory, the distances may no longer be equal. One of the central assumptions in Avellaneda–Stoikov is that the likelihood of an order executing depends on how far the market maker's quote is from the mid-price. They use an exponential intensity function:
 
 $$
 \lambda(\delta)=Ae^{-k\delta}
@@ -277,16 +251,10 @@ This produces the central trade-off in market making:
 - Narrower spreads increase execution frequency but reduce the profit earned per trade.
 - Wider spreads increase the potential profit per execution but reduce the likelihood of trading.
 
-The exponential relationship is a modelling assumption, not a universal law of financial markets. It is useful because it is positive, smooth and mathematically tractable.
-
-The same functional form is used in the original Avellaneda–Stoikov model and so is justified to be used here (Avellaneda & Stoikov, 2006).
+The exponential relationship is a modelling assumption, not a universal law of financial markets. It is useful because it is positive, smooth and mathematically tractable. The same functional form is used in the original Avellaneda–Stoikov model and so is justified to be used here (Avellaneda & Stoikov, 2006).
 
 #### 3.5 Bernoulli Approximation
-A Poisson process can generate zero, one or several arrivals within a time interval.
-
-However, for our first version, we will simplify this by allowing at most one execution on each side per time step.
-
-This is a technical limitation to the model but the probability of two arrivals within the same infinitesimal time interval is three orders of magnitude smaller than that of one arrival, and so can be considered negligible. 
+A Poisson process can generate zero, one or several arrivals within a time interval. However, for our first version, we will simplify this by allowing at most one execution on each side per time step. This is a technical limitation to the model but the probability of two arrivals within the same infinitesimal time interval is three orders of magnitude smaller than that of one arrival, and so can be considered negligible. 
 
 We therefore model execution as a Bernoulli random variable:
 
@@ -326,9 +294,7 @@ $$
 
 and similarly for $X_a$.
 
-This works because a uniformly distributed random number is equally likely to lie anywhere between zero and one.
-
-Consequently, the probability that it falls below $p_b$ is exactly $p_b$.
+This works because a uniformly distributed random number is equally likely to lie anywhere between zero and one. Consequently, the probability that it falls below $p_b$ is exactly $p_b$.
 
 For example, if:
 
@@ -336,9 +302,7 @@ $$
 p_b=0.006
 $$
 
-then approximately 0.6% of independently generated uniform random numbers will fall below this threshold.
-
-Over a large number of time steps, the observed execution frequency should approach the theoretical probability.
+then approximately 0.6% of independently generated uniform random numbers will fall below this threshold. Over a large number of time steps, the observed execution frequency should approach the theoretical probability.
 
 #### 3.6 Inventory & Wealth Accounting
 Let:
@@ -389,9 +353,7 @@ $$
 C_{t+1}=C_t-b_t
 $$
 
-The market maker's cash decreases because it pays the bid price, while inventory increases because it receives the asset.
-
-When an external buyer accepts our ask, the market maker sells one unit.
+The market maker's cash decreases because it pays the bid price, while inventory increases because it receives the asset. When an external buyer accepts our ask, the market maker sells one unit.
 
 Therefore:
 
@@ -403,9 +365,7 @@ $$
 C_{t+1}=C_t+a_t
 $$
 
-Cash increases because the market maker receives payment, while inventory decreases because it gives up the asset.
-
-The total wealth of the market maker is:
+Cash increases because the market maker receives payment, while inventory decreases because it gives up the asset. The total wealth of the market maker is:
 
 $$
 W_t=C_t+q_tS_t
@@ -422,8 +382,6 @@ $$
 This is the most important accounting equation in the project.
 
 Worked example:
-
-Suppose:
 
 - Initial mid-price = 100
 - Initial cash = 10,000
@@ -457,11 +415,7 @@ $$
 PnL=10,000.20-10,000=0.20
 $$
 
-The market maker has gained 0.20 in mark-to-market wealth.
-
-This example demonstrates why inventory must be included in the accounting.
-
-In reality, market makers have capital constraints and risk limits. They cannot accumulate unlimited inventory.
+The market maker has gained 0.20 in mark-to-market wealth. This example demonstrates why inventory must be included in the accounting. In reality, market makers have capital constraints and risk limits. They cannot accumulate unlimited inventory.
 
 We impose:
 
@@ -481,23 +435,13 @@ $$
 -10\leq q_t\leq10
 $$
 
-If the market maker is already holding 10 units, it cannot accept another bid execution.
-
-If it is holding -10 units, it cannot accept another ask execution.
-
-This creates a simple risk-control mechanism.
-
-The inventory constraint must be enforced at the execution stage, not merely checked after the entire simulation.
+If the market maker is already holding 10 units, it cannot accept another bid execution. If it is holding -10 units, it cannot accept another ask execution. This creates a simple risk-control mechanism. The inventory constraint must be enforced at the execution stage, not merely checked after the entire simulation.
 
 
 ### 4. Trading strategies
 
 #### 4.1 Fixed-Spread Strategy
-This strategy is designed to capture the bid–ask spread.
-
-The market maker buys at a price below the mid-price and sells at a price above the mid-price.
-
-If it can consistently execute both sides and the mid-price does not move adversely between transactions, it can earn the difference between its purchase and sale prices.
+This strategy is designed to capture the bid–ask spread. The market maker buys at a price below the mid-price and sells at a price above the mid-price. If it can consistently execute both sides and the mid-price does not move adversely between transactions, it can earn the difference between its purchase and sale prices.
 
 For example:
 
@@ -521,13 +465,7 @@ $$
 100.10-99.90=0.20
 $$
 
-This is the gross trading gain before any fees or other costs.
-
-However, the market maker cannot assume that it will always complete both sides of a transaction. It may buy an asset and be unable to sell it immediately, leaving it exposed to price movements.
-
-The first strategy is the simplest possible market-making algorithm: a fixed-spread strategy.
-
-It quotes a constant distance $h_0$ from the current mid-price:
+This is the gross trading gain before any fees or other costs. However, the market maker cannot assume that it will always complete both sides of a transaction. It may buy an asset and be unable to sell it immediately, leaving it exposed to price movements. The first strategy is the simplest possible market-making algorithm: a fixed-spread strategy. It quotes a constant distance $h_0$ from the current mid-price:
 
 $$
 b_t=S_t-h_0
@@ -568,36 +506,22 @@ Second: adverse price movements.
 
 Suppose the market maker buys at 99.90, but the mid-price subsequently falls to 99.50. Its inventory is now worth less than the amount paid.
 
-The market maker can therefore lose money despite having quoted a positive spread.
-
-This is precisely why inventory management is important in market-making models.
+The market maker can therefore lose money despite having quoted a positive spread. This is precisely why inventory management is important in market-making models.
 
 #### 4.2 Inventory-Aware Strategy
-A market maker does not simply want to maximise the number of transactions or the spread earned per transaction. It also needs to control the amount of inventory it holds.
-
-This necessity can be evidenced by examining two situations: 
+A market maker does not simply want to maximise the number of transactions or the spread earned per transaction. It also needs to control the amount of inventory it holds. This necessity can be evidenced by examining two situations: 
 
 Situation A: Positive Inventory
 
-The market maker owns 8 units of the asset.
-
-It is exposed to the risk of the price falling. It would therefore prefer to sell some of its inventory and avoid purchasing additional units.
+The market maker owns 8 units of the asset. It is exposed to the risk of the price falling. It would therefore prefer to sell some of its inventory and avoid purchasing additional units.
 
 Situation B: Negative Inventory
 
-The market maker has sold more units than it owns, leaving it short 8 units.
+The market maker has sold more units than it owns, leaving it short 8 units. It is exposed to the risk of the price rising. It would therefore prefer to buy units back and reduce its short position.
 
-It is exposed to the risk of the price rising. It would therefore prefer to buy units back and reduce its short position.
+A fixed-spread strategy does not distinguish between these situations. An inventory-aware strategy does.
 
-A fixed-spread strategy does not distinguish between these situations.
-
-An inventory-aware strategy does.
-
-Avellaneda and Stoikov introduce the concept of a reservation price.
-
-The reservation price is the market maker's personal valuation of the asset, taking its inventory risk into account.
-
-In Avellaneda and Stoikov’s model, the reservation price is:
+Avellaneda and Stoikov introduce the concept of a reservation price. The reservation price is the market maker's personal valuation of the asset, taking its inventory risk into account. In Avellaneda and Stoikov’s model, the reservation price is:
 
 $$
 r(S, q, t)=S_t-q_t\gamma\sigma^2(T-t)
@@ -611,9 +535,7 @@ where:
 - $\sigma$ is the price volatility parameter.
 - $T-t$ is the remaining time until the trading horizon.
 
-This is one of the most important results from their paper.
-
-A crucial property of this reservation price is that it moves. 
+This is one of the most important results from their paper. A crucial property of this reservation price is that it moves. 
 
 Consider the term:
 
@@ -633,11 +555,7 @@ $$
 r_t<S_t
 $$
 
-The reservation price moves below the market mid-price.
-
-The market maker is effectively valuing the asset less highly because it already owns a substantial quantity.
-
-Conversely, if inventory is negative:
+The reservation price moves below the market mid-price. The market maker is effectively valuing the asset less highly because it already owns a substantial quantity. Conversely, if inventory is negative:
 
 $$
 q_t<0
@@ -649,11 +567,7 @@ $$
 r_t>S_t
 $$
 
-The market maker values the asset more highly because it wants to reduce its short position.
-
-This is an intuitive mechanism for inventory management.
-
-The reservation price adjustment depends on three factors:
+The market maker values the asset more highly because it wants to reduce its short position. This is an intuitive mechanism for inventory management. The reservation price adjustment depends on three factors:
 
 Inventory $q_t$**:** greater inventory creates greater exposure to adverse price movements.
 
@@ -661,15 +575,7 @@ Risk aversion $\gamma$**:** a more risk-averse market maker places greater impor
 
 Volatility $\sigma^2$**:** higher volatility increases the uncertainty surrounding the future value of inventory.
 
-The remaining time $T-t$ also matters. In the original model, inventory risk is more important when there is more time for adverse price movements to occur before the trading horizon.
-
-As the terminal time $T$ approaches, this particular inventory-risk adjustment decreases.
-
-This equation is derived from the market maker's exponential utility optimisation problem, rather than being merely an arbitrary adjustment rule. In short, assuming an exponential model for the utility of this market maker captures its inventory sensitivity but an further exploration and rigorous assessment of this model can be analysed further. (Avellaneda & Stoikov, 2006)
-
-We will not reproduce the full optimal-control derivation from Avellaneda–Stoikov.
-
-Instead, we will implement a simplified inventory adjustment:
+The remaining time $T-t$ also matters. In the original model, inventory risk is more important when there is more time for adverse price movements to occur before the trading horizon. As the terminal time $T$ approaches, this particular inventory-risk adjustment decreases. This equation is derived from the market maker's exponential utility optimisation problem, rather than being merely an arbitrary adjustment rule. In short, assuming an exponential model for the utility of this market maker captures its inventory sensitivity but an further exploration and rigorous assessment of this model can be analysed further. (Avellaneda & Stoikov, 2006) We will not reproduce the full optimal-control derivation from Avellaneda–Stoikov. Instead, we will implement a simplified inventory adjustment:
 
 $$
 r_t=S_t-\eta q_t
@@ -677,17 +583,13 @@ $$
 
 where $\eta$ is an inventory sensitivity parameter.
 
-This is a deliberately simplified heuristic inspired by the reservation-price concept.
-
-It retains the essential behaviour:
+This is a deliberately simplified heuristic inspired by the reservation-price concept. It retains the essential behaviour:
 
 - Positive inventory shifts the reservation price down
 - Negative inventory shifts it up
 - A larger $\eta$ produces a stronger inventory response.
 
-The parameter $\eta$ absorbs the effects of risk preference and other scaling factors into one adjustable coefficient.
-
-Importantly, it is not numerically identical to $\gamma\sigma^2(T-t)$ in the original model. This decision has been logged under the 004 entry of the Decision Rationale Log. 
+The parameter $\eta$ absorbs the effects of risk preference and other scaling factors into one adjustable coefficient. Importantly, it is not numerically identical to $\gamma\sigma^2(T-t)$ in the original model. This decision has been logged under the 004 entry of the Decision Rationale Log. 
 
 We place a symmetric spread around our adjusted reservation price:
 
@@ -710,21 +612,11 @@ a_t=S_t-\eta q_t+h_0
 $$
 
 #### 4.3 Volatility-Sensitive Strategy
-Volatility measures the magnitude of uncertainty surrounding price movements.
-
-A market maker operating in a low-volatility environment faces relatively smaller expected price fluctuations. In a high-volatility environment, however, the mid-price can move significantly between the time a quote is submitted and the time it is executed. This creates a greater risk of adverse selection.
+Volatility measures the magnitude of uncertainty surrounding price movements. A market maker operating in a low-volatility environment faces relatively smaller expected price fluctuations. In a high-volatility environment, however, the mid-price can move significantly between the time a quote is submitted and the time it is executed. This creates a greater risk of adverse selection.
 
 For example:
 
-Suppose the market maker posts an ask at 100.10 while the mid-price is 100.
-
-If the market price rapidly rises to 100.50, a buyer who purchases at 100.10 has effectively bought below the new market value.
-
-The market maker has sold too cheaply.
-
-This illustrates why a market maker may want to widen its spread when volatility increases.
-
-The original Avellaneda–Stoikov model incorporates volatility into the reservation-price and optimal-spread calculations. In their framework, volatility affects the inventory-risk component of the reservation price:
+Suppose the market maker posts an ask at 100.10 while the mid-price is 100. If the market price rapidly rises to 100.50, a buyer who purchases at 100.10 has effectively bought below the new market value. The market maker has sold too cheaply. This illustrates why a market maker may want to widen its spread when volatility increases. The original Avellaneda–Stoikov model incorporates volatility into the reservation-price and optimal-spread calculations. In their framework, volatility affects the inventory-risk component of the reservation price:
 
 $$
 r_t=S_t-q_t\gamma\sigma^2(T-t)
@@ -742,11 +634,7 @@ $$
 
 under the paper's notation and model assumptions.
 
-The first term reflects inventory risk over the remaining horizon.
-
-The second term reflects the relationship between risk aversion $\gamma$ and the sensitivity of order arrivals to quote distance $k$.
-
-The full derivation is more involved than the simplified quoting rule we will implement. The original paper derives these quotes from an optimisation problem involving expected utility and execution intensities. This can potentially be explored further in later versions of this project. 
+The first term reflects inventory risk over the remaining horizon. The second term reflects the relationship between risk aversion $\gamma$ and the sensitivity of order arrivals to quote distance $k$. The full derivation is more involved than the simplified quoting rule we will implement. The original paper derives these quotes from an optimisation problem involving expected utility and execution intensities. This can potentially be explored further in later versions of this project. 
 
 Our third strategy combines inventory-aware quoting with a volatility-sensitive spread.
 
