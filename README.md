@@ -12,13 +12,45 @@ This algorithmic market making study analyses three market making strategies, ea
 
 The simulation models price dynamics using Geometric Brownian Motion and stochastic order arrivals using a Poisson-based execution process. The three strategies are run through Monte Carlo simulations and parameter sensitivity experiments under various market conditions to examine the relationship between profitability, inventory exposure and trading risk. 
 
-### 2. Research question
+### 2. Research Question & Objectives
 
-How do inventory management and volatility-sensitive quoting affect profitability and risk?
+RQ: How do inventory management and volatility-sensitive quoting affect the profitability and risk of a market-making algorithm under stochastic market conditions?
 
-### 3. Mathematical model
+The project investigates the following objectives:
 
-Brief introduction to GBM, Poisson order arrivals and mark-to-market accounting.
+  1. Develop a stochastic market simulation incorporating price dynamics and probabilistic order execution.
+  2. Implement and compare three market-making strategies with different approaches to inventory and spread management.
+  3. Quantify the effects of key model parameters on profitability and risk through Monte Carlo simulations.
+  4. Investigate strategy performance across different simulated market regimes.
+  5. Evaluate the trade-offs between profitability, inventory exposure and risk.
+
+### 3. Mathematical Model Architecture
+#3.1 Stochastic Price Process
+
+A stochastic price process is a mathematical model describing how an asset's price evolves randomly over time.
+
+Prices change as a consequence of many interacting factors:
+
+- New information about companies and the economy
+- Buy and sell orders
+- Changes in investor expectations
+- Market liquidity
+- Unanticipated events
+
+It is impractical to model every individual influence in a simplified market-making simulation. Instead, we represent the aggregate effect of these influences through a stochastic process.
+
+We denote the underlying asset's mid-price at time $t$ by $S_T$.
+
+The mid-price is the reference market price, conventionally defined as the midpoint between the best available bid $B_t$ and ask $A_t$:
+
+$$
+S_t= \frac{B_t + A_t}{2}
+$$
+
+In our simplified simulator, we do not construct a full order book. We generate $S_t$ directly and allow our market maker to quote around it.
+
+#3.2 
+
 
 ### 4. Trading strategies
 
