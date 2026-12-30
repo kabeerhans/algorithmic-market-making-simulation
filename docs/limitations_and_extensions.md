@@ -107,8 +107,7 @@ The current implementation also does not explicitly model the costs associated w
 The current implementation uses normal-approximation confidence intervals to estimate uncertainty in Monte Carlo results:
 
 $$
-CI_{95\%} =
-\bar{x} \pm 1.96\frac{s}{\sqrt{N}}
+CI = \bar{x} \pm 1.96 \frac{s}{\sqrt{N}}
 $$
 
 This approximation is appropriate when the sampling distribution of the estimated mean is sufficiently close to normal. However, simulated PnL distributions may be skewed or exhibit unusually large observations, particularly under more volatile market conditions.
@@ -317,7 +316,7 @@ In addition to the implementation extensions above, several theoretical question
 These questions provide a route towards a more rigorous understanding of the mathematical foundations of the model, particularly the relationship between stochastic price processes, utility maximisation and optimal market-making decisions.
 
 
-### 6. Concluding Remarks
+### 5. Concluding Remarks
 
 The current simulation provides a controlled environment for examining the effects of inventory management and volatility-sensitive quoting. Its simplified structure makes it possible to isolate individual mechanisms and compare strategies under consistent stochastic market conditions.
 
