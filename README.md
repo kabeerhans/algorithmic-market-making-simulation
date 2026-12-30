@@ -728,4 +728,11 @@ Installation, dependencies and instructions to run the simulations.
 
 ### 10. References
 
-Academic sources.
+Avellaneda, Marco, and Sasha Stoikov. ‘High-Frequency Trading in a Limit Order Book’. Quantitative Finance, vol. 8, no. 3, Apr. 2008, pp. 217–24. DOI.org (Crossref), https://doi.org/10.1080/14697680701381228.
+
+Derman, Emanuel, et al. ‘Implied Trinomial Tress of the Volatility Smile’. The Journal of Derivatives, vol. 3, no. 4, May 1996, pp. 7–22. DOI.org (Crossref), https://doi.org/10.3905/jod.1996.407952.
+
+Gallager, Robert G. Discrete Stochastic Processes. Springer US, 1996. DOI.org (Crossref), https://doi.org/10.1007/978-1-4615-2329-1.
+
+Talponen, Jarno. ‘On Volatility Smile and an Investment Strategy with Out-of-the-Money Calls’. Mathematics and Financial Economics, vol. 10, no. 2, Mar. 2016, pp. 113–25. DOI.org (Crossref), https://doi.org/10.1007/s11579-015-0152-6.
+
