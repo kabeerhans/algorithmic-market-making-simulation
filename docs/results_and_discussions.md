@@ -154,13 +154,51 @@ The results from this parameter interaction analysis is seen in the two heat map
 
 This last point is explored deeper in the second heat map, which explores the risk or reliability or profits across market volatility and volatility sensitive values. Interestingly, this heat map shows that for relatively all volatility values, higher volatility sensitivity values (higher penalties) reduces the associated risks values. Albeit the risk slightly increases with higher sensitivity values when volatility is low, it still remains comparatively constant under these regimes and falls far more drastically at higher volatility values, such as market volatility = 30%. 
 
-These results show that the 
-
-
-
-
-
+These results show that both risk and return can be maximised under varying volatilities by adjusting volatility sensitivity correspondingly. Specifically, lower market volatilities (under the baseline 20%) produce the greatest returns with lowest risk at lowest volatility sensitivity values while at higher market volatilities (above the baseline 20%), mean PnL and PnL variation is optimised at the highest volatility sensitivity values. This indicates that while this third strategy appropriately accounts for volatility in its market-making approach, perhaps a more nuanced analysis, as opposed to a volatility ratio that is largely dependent on the chosen baseline 20%, is required to produce the most favourable risk-return profile.  
 
 
 ## Stage 3: Varied Market Regimes 
 
+### Strategy Performance under Varied Market Regimes
+
+Mean PnL (return) against PnL Variability (risk) under Various Market Regimes
+<img width="1189" height="790" alt="regime_scatter" src="https://github.com/user-attachments/assets/55ef4cc4-a9c1-498e-8668-b33159330daf" />
+
+Summary Table of Market Regimes
+| Market Regime | Volatility (σ) | Arrival Intensity (A) | Quote Sensitivity (k) | Description |
+|:---|---:|---:|---:|:---|
+| Quiet | 10% | 5 | 5 | Low volatility and low trading activity |
+| Normal | 20% | 10 | 5 | Baseline market conditions |
+| Active | 20% | 20 | 3 | Higher trading activity and lower sensitivity to quote distance |
+| Volatile | 40% | 10 | 5 | Elevated volatility with baseline trading activity |
+| Stressed | 60% | 5 | 10 | High volatility, low activity and greater sensitivity to quote distance |
+| Volatile-High-Activity | 40% | 20 | 5 | Elevated volatility combined with high trading activity |
+
+Summary Table of Results (mean final PnL)
+| Market Regime | Fixed Spread | Inventory-Aware | Volatility-Sensitive |
+|:---|---:|---:|---:|
+| Active | 2.921 | 2.795 | 2.795 |
+| Normal | 1.110 | 1.157 | 1.157 |
+| Quiet | 0.558 | 0.577 | 0.457 |
+| Stressed | 0.383 | 0.456 | 0.408 |
+| Volatile | 0.990 | 1.146 | 1.375 |
+| Volatile-High-Activity | 2.560 | 2.395 | 2.728 |
+
+Summary Table of Results (mean PnL variability)
+| Market Regime | Fixed Spread | Inventory-Aware | Volatility-Sensitive |
+|:---|---:|---:|---:|
+| Active | 5.127 | 3.275 | 3.275 |
+| Normal | 3.231 | 2.326 | 2.326 |
+| Quiet | 1.114 | 0.978 | 0.991 |
+| Stressed | 5.149 | 4.124 | 2.674 |
+| Volatile | 6.442 | 4.621 | 4.253 |
+| Volatile-High-Activity | 8.999 | 5.247 | 5.271 |
+
+
+The scatter plot above depicts the risk-return dynamics of the three strategies across varied market conditions, offering a holistic approach to strategy efficacy and reliability under changing regimes. The results show that the third volatility-aware strategy outperforms the baseline and, when applicable, the inventory-aware strategy across almost all market conditions. 
+
+This is represented through its improved mean PnL and decreased PnL variability under "Normal", "Volatile", "Stressed", and "Volatile-High-Activity" market regimes with respect to the baseline strategy. For these specified regimes, this third strategy produces, on average, 6.5% to 38.9% higher returns with 11% to 48% lower risks. This demonstrates how under volatile conditions, the sensitivity parameter in the third strategy accounts for and adjusts its quoting strategy appropriately to maximise PnL and minimise variability. 
+
+However, under certain regimes, both the inventory-aware and volatility-sensitive strategies underperform the fixed-spread approach. In particular, under "Active" regimes, wherein most importantly arrival intensity is increased but arrival sensitivity is reduced, indicating conditions where strategies two and three fail to appropriately account for market conditions and outperform the baseline fixed-spread approach. Moreover, under "Quiet" regime conditions with low volatility and low arrival intensity, while the inventory-aware strategy marginally outperforms the fixed-spread approach, the volatility-sensitive strategy produces the least favourable risk-return profile. 
+
+These results suggest that the nuanced volatility-aware third strategy is effective at producing favourable risk-return profiles under stressed market conditions where volatility and arrival intensity are high. However, under quieter, less volatile conditions, this strategy requires refinement so as to not overestimate the extent of volatility and produce favourable risk-return profiles under all market conditions. 
