@@ -717,9 +717,9 @@ Market prices are simulated using Geometric Brownian Motion (GBM), while externa
 
 The experimental investigation is divided into three stages:
 
-- **Stage 1 — Baseline and Parameter Sensitivity:** Compares strategy performance under baseline conditions and investigates the individual effects of volatility, volatility sensitivity, arrival intensity, arrival sensitivity, base half-spread and inventory sensitivity. Experiments are conducted at both 20% and 30% annualised volatility where relevant.
-- **Stage 2 — Parameter Interactions:** Investigates the interaction between market volatility and the volatility-sensitivity coefficient using a two-dimensional parameter grid. Mean PnL and PnL standard deviation are evaluated across different combinations.
-- **Stage 3 — Market Regimes:** Evaluates all three strategies under six simulated market regimes, varying volatility, arrival intensity and quote-distance sensitivity.
+- **Stage 1:** Compares strategy performance under baseline conditions and investigates the individual effects of volatility, volatility sensitivity, arrival intensity, arrival sensitivity, base half-spread and inventory sensitivity. Experiments are conducted at both 20% and 30% annualised volatility where relevant.
+- **Stage 2:** Investigates the interaction between market volatility and the volatility-sensitivity coefficient using a two-dimensional parameter grid. Mean PnL and PnL standard deviation are evaluated across different combinations.
+- **Stage 3:** Evaluates all three strategies under six simulated market regimes, varying volatility, arrival intensity and quote-distance sensitivity.
 
 Each experimental configuration is evaluated using 500 Monte Carlo simulations. Performance is assessed using mean final PnL, PnL standard deviation, probability of loss, maximum inventory and maximum drawdown. Confidence intervals are also calculated to quantify uncertainty in estimated mean performance.
 
