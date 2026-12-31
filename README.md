@@ -705,26 +705,84 @@ $$
 a_t=r_t+h_t
 $$
 
+### 5. Experimental Methodology
 
-### 5. Experimental methodology
+The project evaluates three market-making strategies using a stochastic simulation framework:
 
-Monte Carlo design, parameter sensitivity and performance metrics.
+1. **Fixed Spread:** Quotes symmetrically around the current mid-price using a constant half-spread.
+2. **Inventory-Aware:** Adjusts the reservation price according to the market maker's current inventory, discouraging further accumulation of an existing position.
+3. **Volatility-Sensitive:** Combines inventory-aware quoting with a dynamically adjusted half-spread based on the ratio of current market volatility to a reference volatility.
+
+Market prices are simulated using Geometric Brownian Motion (GBM), while external buy and sell order arrivals are modelled using Poisson processes with exponentially decreasing arrival intensity as quote distance increases.
+
+The experimental investigation is divided into three stages:
+
+- **Stage 1 — Baseline and Parameter Sensitivity:** Compares strategy performance under baseline conditions and investigates the individual effects of volatility, volatility sensitivity, arrival intensity, arrival sensitivity, base half-spread and inventory sensitivity. Experiments are conducted at both 20% and 30% annualised volatility where relevant.
+- **Stage 2 — Parameter Interactions:** Investigates the interaction between market volatility and the volatility-sensitivity coefficient using a two-dimensional parameter grid. Mean PnL and PnL standard deviation are evaluated across different combinations.
+- **Stage 3 — Market Regimes:** Evaluates all three strategies under six simulated market regimes, varying volatility, arrival intensity and quote-distance sensitivity.
+
+Each experimental configuration is evaluated using 500 Monte Carlo simulations. Performance is assessed using mean final PnL, PnL standard deviation, probability of loss, maximum inventory and maximum drawdown. Confidence intervals are also calculated to quantify uncertainty in estimated mean performance.
 
 ### 6. Results
 
-Main figures, statistical findings and interpretation.
+The experiments demonstrate that inventory management and volatility-sensitive quoting can improve the risk-return profile of a market-making strategy, although their effectiveness depends on prevailing market conditions and parameter selection.
+
+**Baseline experiments:** At 20% volatility, the inventory-aware strategy improves mean PnL by approximately 4.25% relative to the fixed-spread strategy, while reducing PnL variability by approximately 28%. At 30% volatility, the volatility-sensitive strategy achieves approximately 23.5% higher mean PnL than the fixed-spread baseline, alongside a reduction in PnL variability of approximately 31%.
+
+**Parameter sensitivity:** The effectiveness of the refined strategies is strongly dependent on parameter selection. Inventory sensitivity must be calibrated carefully, as excessive inventory penalties can reduce profitability. Increasing the base half-spread generally reduces PnL variability, although excessively wide quotes can reduce execution frequency and profitability. Higher arrival intensity increases mean PnL, but can also increase risk, particularly for the fixed-spread strategy.
+
+**Volatility interaction:** The volatility-sensitivity experiment demonstrates that the optimal sensitivity coefficient depends on the prevailing volatility regime. Lower sensitivity values generally favour profitability at lower volatility levels, whereas higher sensitivity values produce more favourable risk-return outcomes at elevated volatility levels. This suggests that a fixed volatility-sensitivity coefficient may not be optimal across all market conditions.
+
+**Market regimes:** The volatility-sensitive strategy produces the strongest overall risk-return profile in several elevated-volatility regimes. In particular, it achieves the highest mean PnL under both the Volatile and Volatile-High-Activity regimes, while maintaining lower PnL variability than the fixed-spread strategy. However, under Active conditions, the fixed-spread strategy achieves the highest mean PnL. The results therefore indicate that inventory and volatility adjustments are not universally beneficial, but depend on the interaction between market volatility and order-flow characteristics.
+
+Overall, the experiments suggest that incorporating inventory and volatility information can improve market-making performance, particularly under elevated volatility. However, parameter calibration remains crucial, and no single strategy consistently dominates across every simulated regime.
 
 ### 7. Conclusions
 
-What did the project establish?
+This project developed and evaluated a simplified stochastic market-making simulator to investigate how inventory management and volatility-sensitive quoting influence algorithmic trading performance.
 
-### 8. Limitations and future work
+The findings indicate that incorporating inventory information can reduce PnL variability and improve risk management relative to a fixed-spread approach. Further incorporating volatility-sensitive quoting can provide additional improvements under elevated-volatility conditions.
 
-What does the model simplify, and how could it be extended?
+However, the experiments also demonstrate that strategy performance is highly dependent on market conditions and parameter calibration. In particular, excessive inventory or volatility sensitivity can negatively affect profitability, while fixed-spread quoting can remain competitive under certain high-activity or low-volatility conditions.
+
+The project provides a computational framework for investigating these relationships and establishes a foundation for more sophisticated market-making models incorporating dynamic volatility estimation, improved execution modelling and statistical inference.
+
+### 8. Limitations and Future Work
+
+The current implementation relies on several simplifying assumptions that limit its representation of real financial markets.
+
+**Market dynamics:** Prices are modelled using GBM, which assumes continuous price paths and normally distributed log returns. This excludes important empirical features such as jumps, volatility clustering, fat tails and mean reversion. Future work could investigate alternative stochastic processes and incorporate regime-switching volatility.
+
+**Order-flow modelling:** Order arrivals are represented using simplified Poisson processes, with at most one execution per side per time step. The model does not account for order-book depth, queue position, market impact, latency or adverse selection. A more sophisticated limit order book simulation could provide a more realistic representation of execution dynamics.
+
+**Volatility estimation:** The volatility-sensitive strategy uses a specified market volatility rather than estimating volatility dynamically from observed prices. A natural extension would be to implement rolling realised volatility using recent returns, allowing the market maker to respond to changing volatility without relying on known underlying market parameters.
+
+**Profitability measurement:** Final PnL includes both cash flows from executions and changes in the marked-to-market value of inventory. Consequently, it does not isolate the profitability generated directly by capturing the bid-ask spread. Future work could separate execution-related cash flows from inventory revaluation and calculate PnL per execution.
+
+**Statistical inference:** Confidence intervals currently use a normal approximation. This may be inaccurate where the simulated PnL distribution is skewed or exhibits heavy tails. Bootstrap confidence intervals could provide a more robust alternative. Paired bootstrap comparisons using common random numbers would also allow more direct quantification of the performance differences between strategies.
+
+**Theoretical extensions:** The inventory adjustment is a simplified linear approximation rather than the full optimal reservation-price formulation derived by Avellaneda and Stoikov. Future work could implement the complete framework, investigate the assumptions underlying its optimal spread derivation, and compare its performance against the heuristic strategies developed here.
+
+Additional theoretical investigation could examine the mathematical foundations of GBM, exponential utility and the expected values of nonlinear stochastic functions used in the model.
 
 ### 9. Reproducibility
 
-Installation, dependencies and instructions to run the simulations.
+The project is implemented in Python using NumPy, Pandas, SciPy and Matplotlib.
+
+All experiments use a consistent simulation framework and centralised model parameters. Monte Carlo simulations are generated using NumPy's random number generation facilities, with a fixed initial seed to support reproducibility.
+
+Common random numbers are used where applicable, allowing strategies to be evaluated under corresponding simulated market conditions and reducing random variation in comparative experiments.
+
+To reproduce the experiments:
+
+1. Clone the repository.
+2. Install the dependencies listed in `requirements.txt`.
+3. Run the relevant experiment scripts in the `experiments/` directory.
+4. Inspect the generated CSV files and figures in the results directory.
+
+The principal baseline configuration uses an initial mid-price of 100, annualised volatility of 20%, zero drift, 1,000 time steps per trading day and 500 Monte Carlo simulations per strategy.
+
+All parameter values, random seeds and experimental configurations are documented in the source code. Results are generated from synthetic market conditions and should therefore be interpreted as simulation-based findings rather than empirical evidence of real-world trading profitability.
 
 ### 10. References
 
